@@ -93,8 +93,8 @@ jobs:
 
       - name: Deploy to Railway (via CLI)
         run: |
-          npx @railway/cli service update \
-            --service-id matchmind-api \
+          npx -y @railway/cli@5.77.0 service source connect \
+            --service matchmind-api \
             --image ghcr.io/${{ github.repository }}/backend@${{ steps.push.outputs.digest }}
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
