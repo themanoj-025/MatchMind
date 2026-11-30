@@ -6,8 +6,13 @@ permissions:
 name: Deploy
 
 on:
-  push:
+  # Deploy only after the CI workflow has completed successfully on a branch
+  # build; previously a push triggered deployment independently of CI.
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
     branches: [main, master]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -22,14 +27,18 @@ jobs:
     name: Legacy code deploy gate
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
       - name: Enforce legacy ratchet
         run: node backend/scripts/legacy-inventory.cjs
 
   # ─── Backend: Build Docker image → Push to GHCR ─────
   backend:
     needs: legacy-guard
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -40,6 +49,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -84,13 +95,13 @@ jobs:
         run: |
           npx @railway/cli service update \
             --service-id matchmind-api \
-            --image ghcr.io/${{ github.repository }}/backend@${{ steps.push.outputs.digest }} \
-            2>&1 || echo "⚠️ Railway deploy skipped — set RAILWAY_TOKEN secret and ensure service exists"
+            --image ghcr.io/${{ github.repository }}/backend@${{ steps.push.outputs.digest }}
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
 
   # ─── Frontend: Deploy to Vercel ──────────────────────
   frontend:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -98,6 +109,8 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.ref }}
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -115,8 +128,14 @@ jobs:
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
           VITE_API_URL: ${{ secrets.VITE_API_URL || 'https://matchmind-api.railway.app' }}
 
+      - name: Require Vercel credentials
+        run: |
+          if [ -z "${VERCEL_TOKEN:-}" ]; then
+            echo "::error::VERCEL_TOKEN is not configured; refusing to report a successful deploy."
+            exit 1
+          fi
+
       - name: Deploy to Vercel
-        if: ${{ env.VERCEL_TOKEN != '' }}
         uses: amondnet/vercel-action@de09aeac2ace6599ec9b11ef87558759a496bac4 # v42
         with:
           vercel-token: ${{ secrets.VERCEL_TOKEN }}
