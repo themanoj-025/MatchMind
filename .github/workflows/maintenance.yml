@@ -11,6 +11,7 @@ permissions:
 name: 'Scheduled maintenance'
 
 on:
+  pull_request:
   schedule:
     - cron: '0 6 * * 1' # Every Monday
   workflow_dispatch:
