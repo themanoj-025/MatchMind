@@ -85,9 +85,6 @@ social banter, and tactical thrill of live auctions.
 | ---------------------------------------------------- | -------------------------------------------------- |
 | ![Landing Page](docs/assets/screenshots/landing.png) | ![Login Screen](docs/assets/screenshots/login.png) |
 | _Live draft room ticker and active leagues_          | _Secure authentication with OAuth support_         |
-
-<!-- TODO[L2-01]: Add live auction room view with active countdown and squad allocation screen -->
-
 > _Live auction terminal with anti-snipe countdown, player card bids, and team budget allocations._
 
 ---
@@ -151,6 +148,8 @@ flowchart TD
     CoreServices --> Postgres
     RedisStore --> BullMQWorker
 ```
+
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
 
 ---
 
