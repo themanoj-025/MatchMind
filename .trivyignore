@@ -12,12 +12,10 @@
 #     database access goes through @prisma/adapter-pg (PostgreSQL), so this
 #     code path never runs inside the image.
 #
-#   GHSA-3f6p-5ww8-9rcr / GHSA-rgwj-5xj2-c3m3 — mysql2 auth-plugin
-#     downgrade (plaintext credential leak) via prisma CLI's bundled MySQL
+#   GHSA-3f6p-5ww8-9rcr / GHSA-rgwj-5xj2-c3m3 / GHSA-f763-mv98-7rv9
+#   (CVE-2026-139877) — mysql2 vulnerabilities via prisma CLI's bundled MySQL
 #     driver. This project is PostgreSQL-only; mysql2 is unreachable, and
-#     prisma pins it to exactly 3.15.3, so there is no upgrade path until
-#     prisma >7.10.0 moves its pin (same chain is allowlisted in the npm
-#     audit gates in this workflow).
+#     prisma 7.10.1 pins it to exactly 3.24.4 (fixed in prisma 8.x, major bump).
 #
 #   CVE-2026-121707 (GHSA-7589-6fvf-x4pw) — effect 3.20.0 ReDoS in
 #     Schema.TemplateLiteral via @prisma/config <- prisma CLI. Only used
@@ -27,8 +25,10 @@
 # None of these packages are reachable from application code at runtime.
 CVE-2026-40345
 CVE-2026-121707
+CVE-2026-139877
 GHSA-3f6p-5ww8-9rcr
 GHSA-rgwj-5xj2-c3m3
+GHSA-f763-mv98-7rv9
 
 # CVE-2026-114613: msgpack memory leak in Python base image dist-packages
 CVE-2026-114613

@@ -6,7 +6,6 @@
   </a>
 </p>
 
-
 [![CI](https://github.com/themanoj-025/MatchMind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/themanoj-025/MatchMind/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933.svg?style=flat-square)](https://nodejs.org/)
@@ -85,6 +84,7 @@ social banter, and tactical thrill of live auctions.
 | ---------------------------------------------------- | -------------------------------------------------- |
 | ![Landing Page](docs/assets/screenshots/landing.png) | ![Login Screen](docs/assets/screenshots/login.png) |
 | _Live draft room ticker and active leagues_          | _Secure authentication with OAuth support_         |
+
 > _Live auction terminal with anti-snipe countdown, player card bids, and team budget allocations._
 
 ---
