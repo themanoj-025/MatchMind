@@ -6,7 +6,6 @@ import { defineConfig } from '@prisma/config'
 // it unset and fails with "The datasource.url property is required".
 // (Fixed for audit 9: CI's build-and-test job could not push the schema.)
 export default defineConfig({
-  earlyAccess: true,
   datasource: {
     url: process.env.DATABASE_URL,
   },
