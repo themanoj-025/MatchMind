@@ -1,7 +1,7 @@
 # node:25-slim (Debian/glibc) — same base as the root Dockerfile's backend
 # stages; Prisma tooling and native modules need glibc/OpenSSL, which
 # Alpine/musl images do not ship.
-FROM node:25-slim AS builder
+FROM node:25-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS builder
 
 WORKDIR /app
 
@@ -54,7 +54,7 @@ RUN npm prune --omit=dev
 
 # Production image — same glibc base as the builder so the Prisma
 # engine binary generated at build time runs unmodified.
-FROM node:25-slim AS runner
+FROM node:25-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS runner
 
 WORKDIR /app
 
