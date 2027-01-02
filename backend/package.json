@@ -8,7 +8,7 @@
     "dev": "tsx watch src/index.ts",
     "dev:watch": "tsx watch src/index.ts",
     "build": "tsc",
-    "typecheck": "prisma generate && tsc --noEmit",
+    "typecheck": "prisma contract emit && tsc --noEmit",
     "lint": "eslint \"src/**/*.ts\" && node src/config/no-raw-parse.cjs",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "lint:guard": "node src/config/no-raw-parse.cjs",
