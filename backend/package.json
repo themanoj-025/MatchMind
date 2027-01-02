@@ -83,7 +83,7 @@
     "@types/uuid": "^11.0.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.14.0",
-    "nodemon": "^3.1.14",
+    "nodemon": "^3.1.15",
     "pino-pretty": "^13.2.0",
     "prisma": "^7.10.1",
     "prisma-erd-generator": "^3.2.1",
