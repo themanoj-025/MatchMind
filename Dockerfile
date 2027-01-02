@@ -12,7 +12,7 @@
 # ════════════════════════════════════════════════════════════════════════════
 # BACKEND — Express + Prisma (glibc required for Prisma query engine)
 # ════════════════════════════════════════════════════════════════════════════
-FROM node:25-slim AS backend-builder
+FROM node:25-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS backend-builder
 
 WORKDIR /app
 
@@ -50,7 +50,7 @@ RUN mkdir -p /app/backend/dist/src/config /app/backend/dist/src/data && \
     cp -r /app/backend/src/data/. /app/backend/dist/src/data/
 
 # Production runner
-FROM node:25-slim AS backend
+FROM node:25-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS backend
 
 WORKDIR /app
 
@@ -85,7 +85,7 @@ CMD ["node", "dist/src/index.js"]
 # ════════════════════════════════════════════════════════════════════════════
 # FRONTEND — Vite React SPA → nginx
 # ════════════════════════════════════════════════════════════════════════════
-FROM node:25-alpine AS frontend-build
+FROM node:25-alpine@sha256:bdf2cca6fe3dabd014ea60163eca3f0f7015fbd5c7ee1b0e9ccb4ced6eb02ef4 AS frontend-build
 
 WORKDIR /app
 
@@ -110,7 +110,7 @@ WORKDIR /app/frontend
 RUN npm run build
 
 # Production runner — nginx for static SPA
-FROM nginx:alpine AS frontend
+FROM nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS frontend
 
 # SPA fallback for client-side routing
 RUN echo 'server { \
